@@ -1,0 +1,175 @@
+/* =========================================
+   VARIABLES CSS 
+   ========================================= */
+:root {
+  --bg-dark: #0f172a;
+  --text-light: #f8fafc;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent-color: #38bdf8;
+  --discount-color: #fb7185;
+  --transition-speed: 0.3s;
+}
+
+/* =========================================
+   RESETEO Y ESTILOS GENERALES
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  padding: 2rem;
+  /* Animación 1: Fade In al cargar la página  */
+  animation: fadeIn 1s ease-in-out; 
+}
+
+h1, h2, h3 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent-color);
+  transition: color var(--transition-speed);
+}
+
+a:hover {
+  color: #7dd3fc;
+}
+
+/* =========================================
+   GLASSMORPHISM Y TARJETAS
+   ========================================= */
+.glass-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  /* Animación 2: Slide Up para las tarjetas  */
+  animation: slideUp 0.8s ease-out backwards;
+}
+
+.card:hover {
+  /* Animación 3: Hover Float al pasar el mouse  */
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   ELEMENTOS INTERNOS DE JUEGOS
+   ========================================= */
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.discount-badge {
+  background: var(--discount-color);
+  color: white;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+  /* Animación 4: Pulso constante para el descuento  */
+  animation: pulse 2s infinite; 
+}
+
+.btn {
+  display: inline-block;
+  background: var(--glass-bg);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.btn:hover {
+  background: var(--accent-color);
+  color: var(--bg-dark);
+}
+
+.nav-links {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* =========================================
+   ANIMACIONES (KEYFRAMES) 
+   ========================================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(251, 113, 133, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVIDAD) 
+   ========================================= */
+/* Móviles (por defecto es 1 columna) */
+.grid {
+  grid-template-columns: 1fr;
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
