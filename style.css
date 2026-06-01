@@ -173,3 +173,46 @@ a:hover {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* =========================================
+   ESTILOS PARA FORMULARIO BOOTSTRAP
+   ========================================= */
+.glass-input {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-light) !important;
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25) !important;
+  border-color: var(--accent-color) !important;
+}
+
+/* Cambia el color del placeholder para que sea legible en modo oscuro */
+.glass-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.custom-btn {
+  background-color: var(--accent-color);
+  color: var(--bg-dark);
+  border: none;
+}
+
+.custom-btn:hover {
+  background-color: #7dd3fc;
+  color: var(--bg-dark);
+}
+
+.custom-btn-outline {
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+}
+
+.custom-btn-outline:hover {
+  background-color: var(--glass-bg);
+  color: #7dd3fc;
+  border-color: #7dd3fc;
+}
